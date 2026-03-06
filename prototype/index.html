@@ -1,0 +1,68 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUADROP Prototype</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="panel">
+      <h1>QUADROP</h1>
+      <p class="subtitle">重力回転型マージパズル Prototype</p>
+
+      <div class="stats">
+        <div><span>Stage</span><strong id="stageLabel">1</strong></div>
+        <div><span>Score</span><strong id="scoreLabel">0</strong></div>
+        <div><span>Target</span><strong id="targetLabel">-</strong></div>
+        <div><span>Next</span><strong id="nextTileLabel">1</strong></div>
+        <div><span>Gravity</span><strong id="gravityLabel">↓</strong></div>
+        <div><span>Time</span><strong id="timeLabel">180</strong></div>
+      </div>
+
+      <div class="legend">
+        <span class="tag ghost">Preview</span>
+        <span class="tag warning">Compress</span>
+        <span class="tag stone">Stone</span>
+      </div>
+
+      <div class="controls">
+        <button id="selectStageBtn">Stage Select</button>
+        <button id="restartBtn">Restart Stage</button>
+        <button id="nextStageBtn">Next Stage</button>
+      </div>
+
+      <p id="message" class="message">ステージを選んで開始してください。</p>
+    </section>
+
+    <section class="board-wrap">
+      <div id="board" class="board" aria-label="game board"></div>
+    </section>
+  </main>
+
+  <section id="stageModal" class="overlay active" aria-label="stage select">
+    <div class="modal">
+      <h2>Stage Select</h2>
+      <p>プレイするステージを選択してください。</p>
+      <div id="stageGrid" class="stage-grid"></div>
+      <button id="closeStageModalBtn">Close</button>
+    </div>
+  </section>
+
+  <section id="resultModal" class="overlay" aria-label="result">
+    <div class="modal">
+      <h2 id="resultTitle">Result</h2>
+      <p id="resultBody"></p>
+      <div class="result-actions">
+        <button id="resultRetryBtn">Retry</button>
+        <button id="resultNextBtn">Next Stage</button>
+        <button id="resultSelectBtn">Stage Select</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="./core.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
